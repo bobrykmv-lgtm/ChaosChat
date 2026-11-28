@@ -1,0 +1,10 @@
+name: ChaosChat
+version: 1.0.0
+main: gg.chaossmp.chaoschat.ChaosChatPlugin
+api-version: '1.21'
+author: Infernus
+description: Чат доступен только указанному владельцу (даже игрокам с OP)
+commands:
+  chaoschat:
+    description: Управление и статус ChaosChat
+    usage: /chaoschat <status|reload>
