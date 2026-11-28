@@ -11,14 +11,21 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 public final class ChaosChatPlugin extends JavaPlugin implements CommandExecutor, TabCompleter, Listener {
+
+    private static final Set<String> BLOCKED_PM_COMMANDS = Set.of(
+            "msg", "tell", "w", "whisper", "r", "reply",
+            "minecraft:msg", "minecraft:tell", "minecraft:w", "minecraft:whisper"
+    );
 
     private final MiniMessage mm = MiniMessage.miniMessage();
     private String ownerName = "Infernus";
@@ -74,6 +81,29 @@ public final class ChaosChatPlugin extends JavaPlugin implements CommandExecutor
 
         event.setCancelled(true);
         sendMsg(player, "chat-muted");
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onPlayerCommand(PlayerCommandPreprocessEvent event) {
+        if (!lockChat) {
+            return;
+        }
+
+        Player player = event.getPlayer();
+        if (isOwner(player)) {
+            return;
+        }
+
+        String message = event.getMessage().trim();
+        if (!message.startsWith("/")) {
+            return;
+        }
+
+        String rawCommand = message.substring(1).split("\\s+", 2)[0].toLowerCase(Locale.ROOT);
+        if (BLOCKED_PM_COMMANDS.contains(rawCommand)) {
+            event.setCancelled(true);
+            sendMsg(player, "chat-muted");
+        }
     }
 
     @Override
