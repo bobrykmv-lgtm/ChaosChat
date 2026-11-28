@@ -1,0 +1,11 @@
+# Только этот ник может писать в чат (даже если у других игроков есть OP)
+owner: "Infernus"
+
+# Включён ли режим блокировки чата для всех остальных
+lock-chat: true
+
+messages:
+  chat-muted: "<red>Сейчас писать в чат может только <white>{owner}<red>."
+  status: "<dark_purple>[ChaosChat] <gray>Владелец: <white>{owner}<gray>, блокировка: <light_purple>{locked}"
+  reloaded: "<dark_purple>[ChaosChat] <green>Конфиг перезагружен."
+  no-permission: "<red>У вас нет прав на эту команду."
